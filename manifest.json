@@ -1,0 +1,18 @@
+
+{
+  "name": "Pontador",
+  "short_name": "pontador",
+  "description": "gerenciador de projetos com pontos, barreiras e notas",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#A9DEF9",
+  "theme_color": "#2D5D7B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "img/faviconinterrogacao.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

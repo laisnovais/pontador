@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pontador</title>
+  <meta name="description" content="Gerenciador de projetos com pontos, barreiras e notas">
+  <meta name="theme-color" content="#2D5D7B">
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css?family=Pixelify Sans" rel="stylesheet">
+  <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <!-- Container fixo do app -->
+  <div class="app-container">
+
+    <!-- tela de inicio -->
+    <section id="inicio" class="tela">
+      <img src="img/numvem3.png" alt="nuvem" class="nuvem">
+      <img src="img/logotelainicio.png" alt="logo" class="logo">
+      <img src="img/botaoiniciar.png" alt="botaoiniciar" class="botaoiniciar">
+      <img src="img/jardimbackground.png" alt="jardim" class="jardim">
+    </section>
+
+    <!-- tela de projetos -->
+    <section id="projetos" class="tela" style="display: none;">
+      <div class="quadrado">
+        <h1 style="color:white">Meus Projetos</h1>
+        <class="texto">
+          </class>
+      </div>
+
+      <div class="grade-pastas" id="gradePastas">
+        <div class="container-pasta" data-pasta-id="pasta-1">
+          <img src="img/pasta.png" class="icone-pasta">
+          <div class="nome-pasta-fixo">Nova Pasta</div>
+          <input type="text" class="input-renomear" value="Nova Pasta" style="display: none;">
+        </div>
+
+        <img src="img/mais.png" class="icone-pasta" id="btnAdicionar">
+      </div>
+    </section>
+
+    <!-- tela de sessão -->
+    <section id="sessao" class="tela" style="display: none;">
+      <div class="quadrado">
+        <button id="btnVoltar" class="btn-voltar">← Voltar</button>
+        <h1 style="color:white" id="nomeSessao">Sessão</h1>
+      </div>
+
+      <div class="conteudo-sessao">
+
+        <!-- Painel de Pontos -->
+        <div class="painel painel-pontos">
+          <h2>Pontos</h2>
+          <img src="img/reniciar.png" class="btn-reiniciar-pontos" alt="reiniciar pontos">
+          <div class="contador-pontos">
+            <img src="img/menos.png" class="btn-menos" alt="diminuir">
+            <span class="valor-pontos">0</span>
+            <img src="img/mais.png" class="btn-mais" alt="aumentar">
+          </div>
+        </div>
+
+        <!-- Painel de Barreiras -->
+        <div class="painel painel-barreiras">
+          <h2>Barreiras</h2>
+          <img src="img/reniciar.png" class="btn-reiniciar-barreiras" alt="reiniciar barreiras">
+          <div class="contador-barreiras">
+            <img src="img/menos.png" class="btn-menos-barreiras" alt="diminuir">
+            <span class="valor-barreiras">0</span>
+            <img src="img/mais.png" class="btn-mais-barreiras" alt="aumentar">
+          </div>
+        </div>
+
+        <!-- Painel de Notas -->
+        <div class="painel painel-notas">
+          <h2>Notas</h2>
+          <textarea class="area-notas" placeholder="Digite suas anotações aqui..."></textarea>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js')
+          .then(function (registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function (err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+</body>
+
+</html>
